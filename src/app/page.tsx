@@ -21,7 +21,7 @@ import {
   Sparkles,
   X
 } from "lucide-react";
-import { business, demoImages, ownerConfirmationItems } from "@/config/business";
+import { business, demoImages } from "@/config/business";
 import { services } from "@/data/services";
 import { faqs } from "@/data/faq";
 import { galleryFilters, galleryItems } from "@/data/gallery";
@@ -268,7 +268,6 @@ export default function HomePage() {
 
       <a className="floating-whatsapp" href={makeGeneralEnquiryUrl()} target="_blank" rel="noreferrer" aria-label="WhatsApp Kenoli Beauty Lounge"><MessageCircle size={22} /><span>WhatsApp us</span></a>
       {selectedImage ? <div className="lightbox" role="dialog" aria-modal="true" aria-label={selectedImage.title} onClick={() => setSelectedImage(null)}><button className="lightbox-close" aria-label="Close image" onClick={() => setSelectedImage(null)}><X /></button><div className="lightbox-inner" onClick={(event) => event.stopPropagation()}><img src={selectedImage.image} alt={selectedImage.alt} /><div><span>{selectedImage.category}</span><strong>{selectedImage.title}</strong></div></div></div> : null}
-      <div className="demo-note" aria-label="Owner confirmation notice"><span><Sparkles size={14} /> Demo build</span><strong>Owner confirmation required before production</strong><p>Business details and photography marked as pending are intentionally not fabricated.</p><div className="demo-note-details">{ownerConfirmationItems.slice(0, 3).map((item) => <span key={item}>· {item}</span>)}</div></div>
     </main>
   );
 }

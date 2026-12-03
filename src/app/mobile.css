@@ -9,31 +9,27 @@
 }
 
 @media (max-width: 1000px) {
+  .site-header {
+    background: rgba(250, 247, 242, 0.88);
+    color: var(--dark);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   .nav-brand-name {
     display: block;
     position: absolute;
     left: 50%;
-    color: var(--white);
+    color: var(--dark);
     font-family: var(--serif);
     font-size: clamp(14px, 4.3vw, 19px);
     letter-spacing: 0.01em;
     transform: translateX(-50%);
-    transition: color 0.25s ease;
     white-space: nowrap;
   }
 
-  .site-header--scrolled .nav-brand-name {
-    color: var(--dark);
-  }
-
-  .site-header:not(.site-header--scrolled) {
-    background: linear-gradient(180deg, rgba(48, 11, 23, 0.76), rgba(48, 11, 23, 0.2));
-  }
-
   .site-header--scrolled {
-    background: rgba(250, 247, 242, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(250, 247, 242, 0.88);
     box-shadow: 0 8px 25px rgba(48, 11, 23, 0.08);
   }
 }

@@ -248,9 +248,36 @@ export default function HomePage() {
         <div className="container appointment-grid">
           <div className="appointment-intro"><Eyebrow>Start a conversation</Eyebrow><h2>Make room for<br /><em>your next chapter.</em></h2><p>Share a few details and we will prepare a WhatsApp enquiry for you. The salon will reply to confirm availability, timing, and service details.</p><div className="appointment-aside"><span className="aside-number">03</span><span>Appointment enquiries are subject to confirmation.</span></div></div>
           <form className="enquiry-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-            <div className="form-heading"><span>Appointment enquiry</span><span>All fields marked * are required</span></div>
-            <div className="form-grid"><label>Full name *<input {...register("name")} placeholder="Your name" autoComplete="name" />{errors.name && <small>{errors.name.message}</small>}</label><label>Mobile number *<input {...register("mobile")} placeholder="+91 00000 00000" inputMode="tel" autoComplete="tel" />{errors.mobile && <small>{errors.mobile.message}</small>}</label><label>Service category *<select {...register("category")}><option value="">Choose a category</option>{services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}</select>{errors.category && <small>{errors.category.message}</small>}</label><label>Preferred service *<select {...register("preferredService")}><option value="">Choose a direction</option>{formServiceGroup.options.map((option) => <option key={option} value={option}>{option}</option>)}</select>{errors.preferredService && <small>{errors.preferredService.message}</small>}</label><label>Preferred date *<input {...register("date")} type="date" min={today} />{errors.date && <small>{errors.date.message}</small>}</label><label>Preferred time *<input {...register("time")} type="time" />{errors.time && <small>{errors.time.message}</small>}</label><label className="form-full">Additional message<textarea {...register("message")} placeholder="Tell us anything that will help us understand what you are looking for" rows={4} />{errors.message && <small>{errors.message.message}</small>}</label></div>
-            <div className="form-submit"><button className="button button--solid" type="submit" disabled={isSubmitting}><MessageCircle size={17} /> Prepare WhatsApp enquiry <ArrowUpRight size={16} /></button>{submitted ? <p className="success-message"><Check size={15} /> Your enquiry is ready to send. Kenoli will confirm availability.</p> : <p className="privacy-note">Your details are used only to compose this WhatsApp message. Nothing is stored on this website.</p>}</div>
+            <div className="form-heading">
+              <div className="form-heading-copy">
+                <span className="form-kicker">Appointment enquiry</span>
+                <h3>Let&apos;s plan your visit.</h3>
+                <p>Choose a service and time. We&apos;ll confirm on WhatsApp.</p>
+              </div>
+              <span className="form-required-note"><span aria-hidden="true">*</span> Required</span>
+            </div>
+            <div className="form-grid">
+              <div className="form-group-heading form-full">
+                <h4>Your details</h4>
+                <p>Where should the salon reach you?</p>
+              </div>
+              <label className="form-mobile-pair form-mobile-personal">Full name *<input {...register("name")} placeholder="Your name" autoComplete="name" />{errors.name && <small>{errors.name.message}</small>}</label>
+              <label className="form-mobile-pair form-mobile-personal">Mobile number *<input {...register("mobile")} placeholder="+91 00000 00000" inputMode="tel" autoComplete="tel" />{errors.mobile && <small>{errors.mobile.message}</small>}</label>
+              <div className="form-group-heading form-full">
+                <h4>Visit preferences</h4>
+                <p>Choose your service and a preferred date and time.</p>
+              </div>
+              <label>Service category *<select {...register("category")}><option value="">Choose a category</option>{services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}</select>{errors.category && <small>{errors.category.message}</small>}</label>
+              <label>Preferred service *<select {...register("preferredService")}><option value="">Choose a direction</option>{formServiceGroup.options.map((option) => <option key={option} value={option}>{option}</option>)}</select>{errors.preferredService && <small>{errors.preferredService.message}</small>}</label>
+              <label className="form-mobile-pair">Preferred date *<input {...register("date")} type="date" min={today} />{errors.date && <small>{errors.date.message}</small>}</label>
+              <label className="form-mobile-pair">Preferred time *<input {...register("time")} type="time" />{errors.time && <small>{errors.time.message}</small>}</label>
+              <div className="form-group-heading form-full">
+                <h4>A note for the team</h4>
+                <p>Optional</p>
+              </div>
+              <label className="form-full">Message<textarea {...register("message")} placeholder="Any details you&apos;d like us to know?" rows={3} />{errors.message && <small>{errors.message.message}</small>}</label>
+            </div>
+            <div className="form-submit"><button className="button button--solid" type="submit" disabled={isSubmitting}><MessageCircle size={17} /> Continue on WhatsApp <ArrowUpRight size={16} /></button>{submitted ? <p className="success-message"><Check size={15} /> Your enquiry is ready to send. Kenoli will confirm availability.</p> : <p className="privacy-note">Your details are used only to compose this WhatsApp message. Nothing is stored on this website.</p>}</div>
           </form>
         </div>
       </section>

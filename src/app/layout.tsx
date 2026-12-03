@@ -35,7 +35,7 @@ const jsonLd = {
     addressRegion: "Kerala",
     addressCountry: "IN"
   },
-  sameAs: []
+  sameAs: business.instagram ? [business.instagram] : []
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

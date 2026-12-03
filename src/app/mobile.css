@@ -29,6 +29,13 @@
   .site-header:not(.site-header--scrolled) {
     background: linear-gradient(180deg, rgba(48, 11, 23, 0.76), rgba(48, 11, 23, 0.2));
   }
+
+  .site-header--scrolled {
+    background: rgba(250, 247, 242, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(48, 11, 23, 0.08);
+  }
 }
 
 @media (max-width: 650px) {

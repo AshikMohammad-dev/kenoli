@@ -11,7 +11,7 @@ export const business = {
   address: null as string | null,
   secondaryPhone: null as string | null,
   hours: null as string | null,
-  instagram: null as string | null,
+  instagram: "https://www.instagram.com/kenoli_beautylounge/",
   facebook: null as string | null,
   mapsUrl: null as string | null,
   mapEmbedUrl: null as string | null,
@@ -21,7 +21,7 @@ export const business = {
 
 export const ownerConfirmationItems = [
   "Complete street address and verified Google Maps pin",
-  "Secondary contact number, email address, opening hours, Instagram and Facebook URLs",
+  "Secondary contact number, email address, opening hours, and Facebook URL",
   "Approved Kenoli photography for hero, services, bridal, interior, gallery, and social sections",
   "Genuine customer testimonials and any before/after transformations",
   "Confirmed service menu, preferred service names, pricing, and availability policy"

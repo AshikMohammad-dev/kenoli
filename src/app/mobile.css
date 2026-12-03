@@ -210,15 +210,37 @@ textarea:focus-visible {
   }
 
   .nav-brand-name {
-    display: block;
+    display: flex;
     position: absolute;
     left: 50%;
+    min-height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     color: var(--dark);
-    font-family: var(--serif);
-    font-size: clamp(14px, 4.3vw, 19px);
-    letter-spacing: 0.01em;
+    text-align: center;
     transform: translateX(-50%);
     white-space: nowrap;
+  }
+
+  .nav-brand-primary {
+    font-family: var(--sans);
+    font-size: clamp(14px, 4vw, 16px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .nav-brand-secondary {
+    color: var(--wine);
+    font-family: var(--sans);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    line-height: 1;
+    text-transform: uppercase;
   }
 
   .site-header--scrolled {

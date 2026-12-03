@@ -138,7 +138,10 @@ export default function HomePage() {
       <header className={`site-header ${activeSection !== "home" ? "site-header--scrolled" : ""}`}>
         <div className="container nav-inner">
           <a href="#home" aria-label="Kenoli Beauty Lounge home" onClick={() => scrollTo("#home")}><Logo /></a>
-          <a className="nav-brand-name" href="#home" onClick={(event) => { event.preventDefault(); scrollTo("#home"); }}>{business.name}</a>
+          <a className="nav-brand-name" href="#home" aria-label={business.name} onClick={(event) => { event.preventDefault(); scrollTo("#home"); }}>
+            <span className="nav-brand-primary">Kenoli</span>
+            <span className="nav-brand-secondary">Beauty Lounge</span>
+          </a>
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} className={activeSection === item.href.slice(1) ? "is-active" : ""} onClick={(event) => { event.preventDefault(); scrollTo(item.href); }}>{item.label}</a>

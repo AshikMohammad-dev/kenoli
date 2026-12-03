@@ -8,6 +8,21 @@
   display: none;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.form-grid input:focus-visible,
+.form-grid select:focus-visible,
+.form-grid textarea:focus-visible {
+  outline-offset: 2px;
+}
+
 .enquiry-form {
   position: relative;
   padding: 38px;
@@ -247,6 +262,24 @@
 
   .hero-copy > p {
     margin: 22px 0 26px;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .text-link {
+    min-height: 44px;
+    padding: 8px 0;
+  }
+
+  .filter-row button {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 2px 13px;
   }
 
   .form-heading {
